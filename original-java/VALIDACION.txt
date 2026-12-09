@@ -1,0 +1,19 @@
+Promedios de 3 repeticiones; escrituras en arreglo. Datos sint?ticos de goles.
+   10 Burbuja         0.003 ms           43 comp.           47 mov. | correcto
+   10 Selecci?n       0.003 ms           45 comp.           14 mov. | correcto
+   10 Inserci?n       0.002 ms           31 comp.           32 mov. | correcto
+   10 Shell           0.002 ms           28 comp.           33 mov. | correcto
+  100 Burbuja         0.250 ms         4855 comp.         4520 mov. | correcto
+  100 Selecci?n       0.103 ms         4950 comp.          190 mov. | correcto
+  100 Inserci?n       0.102 ms         2354 comp.         2359 mov. | correcto
+  100 Shell           0.045 ms          883 comp.          933 mov. | correcto
+ 1000 Burbuja         2.326 ms       499153 comp.       496721 mov. | correcto
+ 1000 Selecci?n       1.468 ms       499500 comp.         1989 mov. | correcto
+ 1000 Inserci?n       3.822 ms       249355 comp.       249359 mov. | correcto
+ 1000 Shell           0.053 ms        14858 comp.        15374 mov. | correcto
+10000 Burbuja        35.428 ms     49980601 comp.     50033452 mov. | correcto
+10000 Selecci?n      26.432 ms     49995000 comp.        19964 mov. | correcto
+10000 Inserci?n      22.177 ms     25026720 comp.     25026725 mov. | correcto
+10000 Shell           0.740 ms       248184 comp.       253248 mov. | correcto
+
+OK

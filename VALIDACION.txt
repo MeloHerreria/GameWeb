@@ -1,0 +1,44 @@
+
+> football-champions-web@2.0.0 test
+> node --test tests.mjs
+
+TAP version 13
+# Subtest: movimiento local y CPU
+ok 1 - movimiento local y CPU
+  ---
+  duration_ms: 3.014765
+  type: 'test'
+  ...
+# Subtest: gol y pausa
+ok 2 - gol y pausa
+  ---
+  duration_ms: 0.312209
+  type: 'test'
+  ...
+# Subtest: pase y disparo
+ok 3 - pase y disparo
+  ---
+  duration_ms: 0.27176
+  type: 'test'
+  ...
+# Subtest: ordenamientos y distribuciones
+ok 4 - ordenamientos y distribuciones
+  ---
+  duration_ms: 10770.120025
+  type: 'test'
+  ...
+# Subtest: búsquedas y sumas
+ok 5 - búsquedas y sumas
+  ---
+  duration_ms: 0.581484
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10860.701994

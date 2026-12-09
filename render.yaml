@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: football-champions
+    runtime: static
+    buildCommand: echo Sin compilacion
+    staticPublishPath: .
