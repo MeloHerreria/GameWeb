@@ -1,4 +1,4 @@
-# ⚽ Football Champions – Algorithm Edition 2.0 (Web)
+# Football Champions – Algorithm Edition 2.0 (Web)
 
 A 2D arcade soccer game (five vs. five) that runs entirely in the browser, with no backend and no installation. Besides playing, you can use the built-in **algorithm laboratory** to watch search and sorting algorithms run step by step, and a **benchmark** to compare them on large data sets.
 
@@ -6,7 +6,7 @@ I created this project to practice simulation, data persistence and algorithm an
 
 ---
 
-## 📋 Table of contents
+##  Table of contents
 
 1. [Features](#-features)
 2. [Running it locally](#-running-it-locally)
@@ -23,7 +23,7 @@ I created this project to practice simulation, data persistence and algorithm an
 
 ---
 
-## ✨ Features
+## Features
 
 - 5 vs. 5 matches drawn on an HTML5 Canvas, with no external images.
 - Single player against the CPU, local two-player, and a three-club tournament.
@@ -33,7 +33,7 @@ I created this project to practice simulation, data persistence and algorithm an
 - A benchmark that runs in a Web Worker, so the page never freezes.
 - 100% static: just HTML, CSS and JavaScript modules.
 
-## 🚀 Running it locally
+##  Running it locally
 
 From the project folder, start a local server:
 
@@ -43,7 +43,7 @@ python -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000).
 
-> ⚠️ **Do not open `index.html` by double-clicking it.** The project uses ES modules and Web Workers, which only work over HTTP.
+>  **Do not open `index.html` by double-clicking it.** The project uses ES modules and Web Workers, which only work over HTTP.
 
 **Requirements:**
 
@@ -51,7 +51,7 @@ Then open [http://localhost:8000](http://localhost:8000).
 - Python (only to serve the files; any static server works).
 - Node.js 18+ (only to run the tests). No Java is needed.
 
-## 🎮 How to play
+##  How to play
 
 | Action | Blue team | Red team |
 | ------ | --------- | -------- |
@@ -68,7 +68,7 @@ General keys: `P` pauses the match and `Esc` leaves it.
 - The match pauses automatically if the browser window loses focus.
 - Controls are fixed; key remapping is not available.
 
-## 🏆 Game modes
+##  Game modes
 
 | Mode | Description |
 | ---- | ----------- |
@@ -78,13 +78,13 @@ General keys: `P` pauses the match and `Esc` leaves it.
 
 Each club has five players: one goalkeeper, two defenders and two forwards.
 
-## ⚙️ Settings
+##  Settings
 
 - **Match duration:** 60, 120, 180 or 300 seconds.
 - **Difficulty:** Easy, Normal or Hard (it affects the CPU's speed).
 - **Goal sound:** on or off. The sound is a short tone generated with the Web Audio API, so no audio files are needed.
 
-## 🧪 Algorithm laboratory
+##  Algorithm laboratory
 
 The visual laboratory animates each algorithm as a bar chart and shows the current step, the comparisons and the moves. Sorting and summing work on the goals scored by each player in the last match, identified by jersey number. Searches look for a jersey number (1 to 5): linear search runs on an unsorted list of jerseys, and binary search on a previously sorted one.
 
@@ -105,7 +105,7 @@ The visual laboratory animates each algorithm as a bar chart and shows the curre
 
 The recursive sum shows each call and each return as text (for example, the stack as `5 → 4 → 3 …`).
 
-## 📊 Algorithm comparator (benchmark)
+##  Algorithm comparator (benchmark)
 
 Compares bubble, selection, insertion and Shell sort on complete data sets.
 
@@ -126,7 +126,7 @@ Compares bubble, selection, insertion and Shell sort on complete data sets.
 - The lab's time includes trace generation; the benchmark's does not.
 - **Cancel** terminates the worker immediately. Running 50,000 elements can take a while.
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 GameWeb-master/
@@ -151,7 +151,7 @@ GameWeb-master/
 - **Workers for measurement:** benchmarks run off the main thread so animations and the interface stay smooth.
 - **No backend:** there is no server-side logic or shared database.
 
-## 💾 Data persistence
+##  Data persistence
 
 Data is stored in the browser's `localStorage` under keys prefixed with `football.`:
 
@@ -164,7 +164,7 @@ Data is stored in the browser's `localStorage` under keys prefixed with `footbal
 
 Because it uses `localStorage`, data is specific to each browser and each origin. Clearing the browser's site data resets everything.
 
-## ✅ Tests
+## Tests
 
 Requires Node.js 18 or later:
 
@@ -182,7 +182,7 @@ The suite uses the built-in Node.js test runner and has five tests:
 
 `VALIDACION.txt` contains the output of a run in which all five tests passed.
 
-## ☁️ Deploying to Render
+##  Deploying to Render
 
 1. Push this folder to a GitHub repository.
 2. In Render, create a **Static Site** and connect the repository.
@@ -191,7 +191,7 @@ The suite uses the built-in Node.js test runner and has five tests:
 
 The project has not been published yet.
 
-## ⚠️ Limitations
+##  Limitations
 
 - The graphical test in Chromium was not completed (it timed out). Manual testing of gameplay, persistence and mobile controls is still pending.
 - No music, key remapping, remote synchronization or automatic import of the Java version's history.
