@@ -229,5 +229,6 @@ The project shows how to integrate classic search and sorting algorithms into a 
 ---
 
 ## 👤 Author
-
-**[Your name]** – [Your university / course] – [Your email or GitHub]
+Andy López 
+Melanie Herreria 
+Anthony Quinatoa
