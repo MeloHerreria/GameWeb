@@ -203,4 +203,4 @@ The project has not been published yet.
 ---
 
 ## 👤 Author
-Andy López , Anthony Quinatoa , Melo Herreira 
+Andy López , Anthony Quinatoa , Melanie Herreria 
