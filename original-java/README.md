@@ -229,6 +229,6 @@ The project shows how to integrate classic search and sorting algorithms into a 
 ---
 
 ## 👤 Author
-Andy López 
-Melanie Herreria 
-Anthony Quinatoa
+Andy López, 
+Melanie Herreria, 
+Anthony Quinatoa.
