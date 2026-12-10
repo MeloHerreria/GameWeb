@@ -1,67 +1,67 @@
 #  Football Champions – Algorithm Edition
 
-Juego de fútbol arcade 2D de cinco contra cinco, hecho en Java con Swing. Además de jugarse, incluye un **laboratorio de algoritmos** donde se pueden ejecutar, trazar y comparar métodos de búsqueda y ordenamiento sobre datos reales del partido.
+A 2D arcade soccer game (five vs. five) built in Java with Swing. Besides playing it, you can use the built-in **algorithm laboratory** to run, trace and compare search and sorting methods on real match data.
 
-El proyecto nació para practicar programación orientada a objetos, simulación, persistencia y análisis de algoritmos dentro de una aplicación gráfica completa, no solo en ejercicios aislados. La cancha se dibuja íntegramente con Java2D, **sin imágenes externas**.
-
----
-
-## Tabla de contenidos
-
-1. [Características](#-características)
-2. [Requisitos](#-requisitos)
-3. [Instalación y ejecución](#-instalación-y-ejecución)
-4. [Cómo se juega](#-cómo-se-juega)
-5. [Modos de juego](#-modos-de-juego)
-6. [Configuración](#-configuración)
-7. [Laboratorio de algoritmos](#-laboratorio-de-algoritmos)
-8. [Arquitectura](#-arquitectura)
-9. [Persistencia de datos](#-persistencia-de-datos)
-10. [Pruebas](#-pruebas)
-11. [Limitaciones](#-limitaciones)
-12. [Conclusiones](#-conclusiones)
+I created this project to practice object-oriented programming, simulation, persistence and algorithm analysis inside a complete graphical application, not just in isolated exercises. The pitch is drawn entirely with Java2D, with **no external images**.
 
 ---
 
-##  Características
+## Table of contents
 
-- Partidos 5 vs 5 en una cancha de 960 × 540 píxeles con física de balón (fricción, velocidad máxima) y colisiones entre jugadores.
-- Tres modos: individual contra la CPU, local para dos personas y torneo de tres equipos.
-- CPU que busca al jugador más cercano, apoya en el ataque, protege la portería y decide entre pasar o disparar según posesión y distancia.
-- Dificultad y duración del partido configurables.
-- Historial de resultados, goles acumulados y clasificación guardados entre sesiones.
-- Laboratorio con trazas textuales y benchmark de ocho operaciones algorítmicas.
-- El benchmark corre en un `SwingWorker`, por lo que la interfaz no se bloquea.
+1. [Features](#-features)
+2. [Requirements](#-requirements)
+3. [Installation and running](#-installation-and-running)
+4. [How to play](#-how-to-play)
+5. [Game modes](#-game-modes)
+6. [Settings](#-settings)
+7. [Algorithm laboratory](#-algorithm-laboratory)
+8. [Architecture](#-architecture)
+9. [Data persistence](#-data-persistence)
+10. [Tests](#-tests)
+11. [Limitations](#-limitations)
+12. [Conclusions](#-conclusions)
 
-##  Requisitos
+---
 
-| Herramienta | Versión |
-| ----------- | ------- |
+## Features
+
+- 5 vs. 5 matches on a 960 × 540 pixel pitch, with ball physics (friction, maximum speed) and player collisions.
+- Three modes: single player against the CPU, local two-player, and a three-team tournament.
+- A CPU that finds the nearest player, supports the attack, defends the goal, and decides whether to pass or shoot based on possession and distance.
+- Configurable difficulty and match duration.
+- Match history, accumulated goals and standings saved between sessions.
+- A laboratory with text traces and a benchmark of eight algorithmic operations.
+- The benchmark runs in a `SwingWorker`, so the interface never freezes.
+
+##  Requirements
+
+| Tool | Version |
+| ---- | ------- |
 | JDK | 21 |
-| Maven | Cualquier versión reciente (necesita conexión la primera vez para descargar dependencias) |
-| IDE recomendado | IntelliJ IDEA Community o Ultimate |
+| Maven | Any recent version (an internet connection is needed the first time to download dependencies) |
+| Recommended IDE | IntelliJ IDEA Community or Ultimate |
 
-Dependencia de pruebas: JUnit Jupiter 5.11.4.
+Test dependency: JUnit Jupiter 5.11.4.
 
-## Instalación y ejecución
+## Installation and running
 
-### Opción 1: IntelliJ IDEA
+### Option 1: IntelliJ IDEA
 
-1. Descomprime el ZIP.
-2. **File > Open** y selecciona la carpeta que contiene `pom.xml`.
-3. Importa el proyecto como **Maven**.
-4. En **Project Structure**, elige **JDK 21**.
-5. Abre `Main.java` y pulsa **Run** junto al método `main`.
+1. Unzip the project.
+2. Go to **File > Open** and select the folder that contains `pom.xml`.
+3. Import the project as **Maven**.
+4. In **Project Structure**, choose **JDK 21**.
+5. Open `Main.java` and click **Run** next to the `main` method.
 
-### Opción 2: JAR incluido
+### Option 2: Included JAR
 
-Si solo quieres jugar, el repositorio incluye un ejecutable:
+If you just want to play, the repository includes an executable:
 
 ```bash
 java -jar FootballChampions.jar
 ```
 
-### Opción 3: Terminal
+### Option 3: Terminal
 
 **Linux / macOS**
 
@@ -77,86 +77,86 @@ javac -d out (Get-ChildItem -Recurse src/main -Filter *.java).FullName
 java -cp out ec.edu.uce.football.Main
 ```
 
-## 🎮 Cómo se juega
+## 🎮 How to play
 
-| Acción | Equipo azul | Equipo rojo |
-| ------ | ----------- | ----------- |
-| Mover | `W` `A` `S` `D` | Flechas |
-| Cambiar de jugador (dorsal) | `Q` | `U` |
-| Pasar | `E` | `I` |
-| Disparar | `F` | `O` |
+| Action | Blue team | Red team |
+| ------ | --------- | -------- |
+| Move | `W` `A` `S` `D` | Arrow keys |
+| Switch player (jersey number) | `Q` | `U` |
+| Pass | `E` | `I` |
+| Shoot | `F` | `O` |
 
-Teclas generales: `P` pausa el partido y `Esc` lo abandona **sin guardar**.
+General keys: `P` pauses the match and `Esc` leaves it **without saving**.
 
-**Consejos:**
+**Tips:**
 
-- El círculo amarillo marca al jugador que controlas.
-- Acércate al balón para tomar posesión; los robos son automáticos.
-- Solo puedes disparar con el jugador que tiene la posesión, así que cámbiate a él primero.
-- Los disparos apuntan al centro de la portería.
+- The yellow circle marks the player you are controlling.
+- Get close to the ball to take possession; steals happen automatically.
+- You can only shoot with the player who has possession, so switch to that player first.
+- Shots are aimed at the center of the goal.
 
-## 🏆 Modos de juego
+## Game modes
 
-| Modo | Descripción |
+| Mode | Description |
 | ---- | ----------- |
-| **Individual** | Un jugador contra un rival automático. |
-| **Local** | Dos personas en el mismo equipo. Los compañeros no seleccionados se posicionan solos. |
-| **Torneo** | Liga de tres equipos con tres partidos. Victoria = 3 puntos, empate = 1, derrota = 0. Si hay empate en puntos, el campeonato es compartido. |
+| **Single player** | One player against an automatic opponent. |
+| **Local** | Two people on the same computer. Teammates who are not selected position themselves automatically. |
+| **Tournament** | A league of three teams with three matches. Win = 3 points, draw = 1, loss = 0. If teams are tied on points, the championship is shared. |
 
-En el torneo los clubes usan los dos uniformes de cancha, por lo que las estadísticas se agregan **por lado** y no por la identidad del club.
+In the tournament, the clubs use the two pitch uniforms, so statistics are aggregated **by side** rather than by club identity.
 
-## ⚙️ Configuración
+##  Settings
 
-Desde el menú de configuración puedes ajustar:
+From the settings menu you can adjust:
 
-- **Duración del partido:** 60, 120, 180 o 300 segundos.
-- **Dificultad:** Fácil, Normal o Difícil. Afecta la velocidad de la CPU y la frecuencia con la que toma decisiones.
-- **Sonido de gol:** activado o desactivado.
+- **Match duration:** 60, 120, 180 or 300 seconds.
+- **Difficulty:** Easy, Normal or Hard. It affects the CPU's speed and how often it makes decisions.
+- **Goal sound:** on or off.
 
-##  Laboratorio de algoritmos
+## Algorithm laboratory
 
-Se abre desde el menú principal. Selecciona una operación y pulsa **Ejecutar** para ver la traza paso a paso y las métricas. Trabaja con los datos del último partido de la sesión o, si aún no se ha jugado, con una formación inicial.
+Open it from the main menu. Select an operation and click **Run** to see the step-by-step trace and the metrics. It works with the data from the last match of the session or, if no match has been played yet, with a starting lineup.
 
-### Algoritmos implementados
+### Implemented algorithms
 
-| Algoritmo | Tiempo | Espacio auxiliar |
-| --------- | ------ | ---------------- |
-| Búsqueda lineal (jugador más cercano) | O(n) | O(1) |
-| Búsqueda binaria | O(log n) peor caso | O(1) |
-| Ordenamiento burbuja (optimizado) | O(n²) peor caso, O(n) mejor caso | O(1) |
-| Ordenamiento por selección | O(n²) | O(1) |
-| Ordenamiento por inserción | O(n²) peor caso, O(n) mejor caso | O(1) |
-| Ordenamiento Shell (con mitades) | O(n²) cota de peor caso | O(1) |
-| Suma iterativa | O(n) | O(1) |
-| Suma recursiva | O(n) | O(n) por la pila |
+| Algorithm | Time | Auxiliary space |
+| --------- | ---- | --------------- |
+| Linear search (nearest player) | O(n) | O(1) |
+| Binary search | O(log n) worst case | O(1) |
+| Bubble sort (optimized) | O(n²) worst case, O(n) best case | O(1) |
+| Selection sort | O(n²) | O(1) |
+| Insertion sort | O(n²) worst case, O(n) best case | O(1) |
+| Shell sort (halving gaps) | O(n²) worst-case bound | O(1) |
+| Iterative sum | O(n) | O(1) |
+| Recursive sum | O(n) | O(n) for the call stack |
 
-La búsqueda lineal se usa dentro del propio partido: las distancias cambian en cada actualización y no están ordenadas, así que se recorren los cinco jugadores conservando el mínimo. La búsqueda binaria exige datos ordenados, por eso se ejecuta después de un ordenamiento.
+Linear search is used inside the match itself: distances change on every update and are not sorted, so the five players are scanned while keeping the minimum. Binary search requires sorted data, which is why it runs after a sorting algorithm.
 
-### Cómo mide el benchmark
+### How the benchmark measures
 
-- Datos sintéticos reproducibles (goles) y **tres repeticiones** por prueba.
-- Cada algoritmo recibe **copias idénticas** de los datos.
-- El resultado se verifica contra `Arrays.sort`.
-- Se registran tres métricas: comparaciones, movimientos (escrituras en el arreglo, no asignaciones locales) y tiempo en nanosegundos.
-- No se ejecuta durante los partidos.
-- Los tiempos son orientativos y dependen de la JVM.
+- Reproducible synthetic data (goals) and **three repetitions** per test.
+- Each algorithm receives **identical copies** of the data.
+- The result is verified against `Arrays.sort`.
+- Three metrics are recorded: comparisons, moves (writes to the array, not local assignments) and time in nanoseconds.
+- It does not run during matches.
+- Times are indicative and depend on the JVM.
 
-### Resultados de referencia
+### Reference results
 
-Promedios de una ejecución de validación (tiempo en ms):
+Averages from a validation run (time in ms):
 
-| n | Burbuja | Selección | Inserción | Shell |
-| -: | ------: | --------: | --------: | ----: |
+| n | Bubble | Selection | Insertion | Shell |
+| -: | -----: | --------: | --------: | ----: |
 | 10 | 0.003 | 0.003 | 0.002 | 0.002 |
 | 100 | 0.250 | 0.103 | 0.102 | 0.045 |
-| 1 000 | 2.326 | 1.468 | 3.822 | 0.053 |
-| 10 000 | 35.428 | 26.432 | 22.177 | 0.740 |
+| 1,000 | 2.326 | 1.468 | 3.822 | 0.053 |
+| 10,000 | 35.428 | 26.432 | 22.177 | 0.740 |
 
-En todos los casos el resultado fue correcto frente a `Arrays.sort`. Shell fue el más rápido en estas mediciones, pero eso depende de los datos, el tamaño y la JVM; no es una garantía general.
+In every case the result was correct compared with `Arrays.sort`. Shell sort was the fastest in these measurements, but that depends on the data, the size and the JVM; it is not a general guarantee.
 
-## Arquitectura
+## Architecture
 
-La aplicación separa modelo, vista y persistencia:
+The application separates the model, the view and persistence:
 
 ```
 original-java/
@@ -166,67 +166,68 @@ original-java/
 ├── VALIDACION.txt
 └── src/
     ├── main/java/ec/edu/uce/football/
-    │   ├── Main.java                    # Ventana, navegación, torneo, estadísticas y configuración
-    │   ├── game/Match.java              # Modelo: jugadores, balón, colisiones, goles y decisiones de la CPU
-    │   ├── ui/GamePanel.java            # Vista: teclado, temporizador y dibujo con Java2D
-    │   ├── algorithms/Algorithms.java   # Búsqueda, ordenamiento, suma y recursión con métricas
-    │   ├── laboratory/Laboratory.java   # Trazas y benchmark en SwingWorker
-    │   └── persistence/Store.java       # Historial y configuración en archivos locales
+    │   ├── Main.java                    # Window, navigation, tournament, statistics and settings
+    │   ├── game/Match.java              # Model: players, ball, collisions, goals and CPU decisions
+    │   ├── ui/GamePanel.java            # View: keyboard, timer and Java2D drawing
+    │   ├── algorithms/Algorithms.java   # Search, sorting, sum and recursion with metrics
+    │   ├── laboratory/Laboratory.java   # Traces and benchmark in a SwingWorker
+    │   └── persistence/Store.java       # History and settings in local files
     └── test/java/ec/edu/uce/football/
-        └── ProjectTest.java             # Pruebas JUnit
+        └── ProjectTest.java             # JUnit tests
 ```
 
-**Decisiones de diseño:**
+**Design decisions:**
 
-- **Swing:** viene incluido en Java y permite dibujar y recibir eventos sin motor externo.
-- **Animación:** un `Timer` solicita una actualización cada 16 ms (aprox. 60 FPS); el modelo cambia posiciones y `repaint` pide el dibujo.
-- **POO:** `Match` contiene jugadores y balón, y cada objeto reúne su estado y sus operaciones. `GamePanel` solo presenta ese estado y no guarda un marcador propio.
-- **`SwingWorker`:** evita bloquear el hilo de la interfaz durante el benchmark.
+- **Swing:** it ships with Java and lets me draw and handle events without an external engine.
+- **Animation:** a `Timer` requests an update every 16 ms (about 60 FPS); the model changes positions and `repaint` requests the drawing.
+- **OOP:** `Match` holds the players and the ball, and each object combines its state and operations. `GamePanel` only presents that state and keeps no scoreboard of its own.
+- **`SwingWorker`:** prevents blocking the interface thread during the benchmark.
 
-## Persistencia de datos
+##  Data persistence
 
-La configuración y el historial se guardan en la carpeta `~/.football-champions`:
+Settings and history are saved in the `~/.football-champions` folder:
 
-| Archivo | Contenido |
-| ------- | --------- |
-| `settings.properties` | Duración, dificultad, sonido y demás opciones |
-| `history.txt` | Resultados de los partidos |
+| File | Contents |
+| ---- | -------- |
+| `settings.properties` | Duration, difficulty, sound and other options |
+| `history.txt` | Match results |
 
-No se guarda una partida a medio jugar; al reiniciar se conservan resultados, goles acumulados, configuración y clasificación.
+A match in progress is not saved; on restart, results, accumulated goals, settings and standings are preserved.
 
-## Pruebas
+## Tests
 
 ```bash
 mvn test
 ```
 
-O desde IntelliJ: **Maven > Lifecycle > test**.
+Or from IntelliJ: **Maven > Lifecycle > test**.
 
-`ProjectTest` cubre la lógica sin interfaz gráfica con cuatro pruebas:
+`ProjectTest` covers the logic without a graphical interface, with four tests:
 
-1. **Movimiento:** el jugador y el balón cambian de posición.
-2. **Gol:** un balón fuera de la línea suma al marcador correcto.
-3. **Algoritmos:** los cuatro ordenamientos, la búsqueda binaria y las dos sumas dan resultados correctos.
-4. **Persistencia:** el historial y la configuración se guardan y se recuperan.
+1. **Movement:** the player and the ball change position.
+2. **Goal:** a ball past the line adds to the correct score.
+3. **Algorithms:** the four sorting algorithms, binary search and both sums give correct results.
+4. **Persistence:** history and settings are saved and recovered.
 
-`VALIDACION.txt` conserva el resultado del benchmark de referencia.
+`VALIDACION.txt` keeps the output of the reference benchmark.
 
-## Limitaciones
+## Limitations
 
-Esta es una versión funcional base, no un producto comercial.
+This is a functional base version, not a commercial product.
 
-- No incluye música, silbato independiente, reasignación de teclas ni animaciones con sprites.
-- El sonido de gol depende del sistema.
-- El laboratorio muestra trazas textuales completas, no una animación interactiva paso a paso.
-- No conserva el estado de un partido en curso al reiniciar.
-- El temporizador usa pasos fijos, así que bajo carga el reloj puede retrasarse.
+- It does not include music, a separate whistle sound, key remapping or sprite animations.
+- The goal sound depends on the system.
+- The laboratory shows complete text traces, not an interactive step-by-step animation.
+- It does not keep the state of a match in progress after a restart.
+- The timer uses fixed steps, so under load the clock may lag.
 
-## Conclusiones
 
-El proyecto demuestra cómo integrar algoritmos clásicos de búsqueda y ordenamiento en una aplicación gráfica real, combinando simulación, persistencia y medición de rendimiento. Los resultados del benchmark muestran con datos propios la diferencia entre algoritmos cuadráticos y Shell a medida que crece el tamaño de la entrada.
+## 🎓 Conclusions
+
+The project shows how to integrate classic search and sorting algorithms into a real graphical application, combining simulation, persistence and performance measurement. The benchmark results show, with my own data, the difference between quadratic algorithms and Shell sort as the input size grows.
 
 ---
 
-## 👤 Autor
+## 👤 Author
 
-**[Tu nombre]** – [Tu universidad / curso] – [Tu correo o GitHub]
+**[Your name]** – [Your university / course] – [Your email or GitHub]
